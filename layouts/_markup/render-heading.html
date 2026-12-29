@@ -1,0 +1,60 @@
+{{- /* Markdown headings — render hook (opt-in).
+
+  Shipped by the hugolify-theme-render-hook module: add the module to the
+  site config (config/_default/module.yaml), then enable the anchor links
+  with params.headings.anchor.
+
+  With the anchor disabled, the output is equivalent to Hugo's default
+  heading rendering (attributes preserved) — importing the module changes
+  nothing until the feature is enabled.
+
+  Every enabled Markdown heading gets an anchor link (#id), and optionally
+  an icon placed before the text. Attributes on the info string:
+
+    {icon="rocket"}   icon before the text — a Lucide name, resolved by
+                      hugolify-theme-icons; silently skipped without it
+    {#custom-id}      Hugo native — the anchor and TOC follow
+    {class="..."}     extra classes, kept on the heading
+
+  Any heading whose text already contains a link is left unwrapped, so no
+  <a> is ever nested inside another. The marker is generated in CSS with an
+  empty alternative text, keeping it out of the heading's accessible name.
+
+  Site params (config/_default/params.yaml):
+
+    headings:
+      anchor: true    wrap the heading text in an anchor link (default:
+                      false — the heading renders like Hugo's default)
+
+  The anchor link stays visually neutral; the marker appears on hover and
+  keyboard focus. CSS ships in this module (assets/css/components/
+  anchor-heading.css, loaded via the modules/render-hook.css barrel) —
+  .anchor-heading* classes, kept apart from the .heading component by the
+  prefix.
+*/ -}}
+{{- $id := .Anchor -}}
+{{- $anchor := false -}}
+{{- with site.Params.headings }}{{ with .anchor }}{{ $anchor = true }}{{ end }}{{ end -}}
+{{- /* A heading that already holds a link cannot be wrapped in a second one. */ -}}
+{{- if strings.Contains .Text "<a " }}{{ $anchor = false }}{{ end -}}
+{{- $classes := slice -}}
+{{- if $anchor }}{{ $classes = slice "anchor-heading" (printf "anchor-heading-%d" .Level) }}{{ end -}}
+{{- with .Attributes.class }}{{ $classes = $classes | append . }}{{ end -}}
+<h{{ .Level }} id="{{ $id }}"
+  {{- with $classes }} class="{{ delimit . " " }}"{{ end }}
+  {{- range $key, $value := .Attributes }}
+    {{- if not (in (slice "class" "icon" "id") $key) }}{{ printf " %s=%q" $key (string $value) | safeHTMLAttr }}{{ end }}
+  {{- end }}>
+  {{- with .Attributes.icon }}
+    {{- if templates.Exists "_partials/icon.html" }}
+      <span class="anchor-heading-icon" aria-hidden="true">{{ partial "icon" . }}</span>
+    {{- end }}
+  {{- end -}}
+  {{- if $anchor -}}
+    <a href="#{{ $id | safeURL }}" class="anchor-heading-link">
+      {{- .Text -}}
+    </a>
+  {{- else -}}
+    {{- .Text -}}
+  {{- end }}
+</h{{ .Level }}>

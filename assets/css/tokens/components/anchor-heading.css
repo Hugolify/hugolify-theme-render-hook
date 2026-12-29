@@ -1,0 +1,14 @@
+/* Do not edit directly, this file was auto-generated. */
+
+/* components/anchor-heading.css */
+@layer tokens {
+  :root {
+    --anchor-heading-icon-margin-inline-end: 0.4em;
+    --anchor-heading-icon-size: 1em;
+    --anchor-heading-marker: "#";
+    --anchor-heading-marker-margin-inline-start: 0.25em;
+    --anchor-heading-marker-opacity: var(--opacity-subtle);
+    --anchor-heading-marker-transition-duration: var(--duration-fast);
+    --anchor-heading-marker-transition-easing: var(--easing);
+  }
+}

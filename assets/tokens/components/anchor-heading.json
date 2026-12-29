@@ -1,0 +1,17 @@
+{
+  "anchorHeading": {
+    "icon": {
+      "margin": { "inlineEnd": { "$value": "0.4em" } },
+      "size": { "$value": "1em" }
+    },
+    "marker": {
+      "default": { "$value": "\"#\"", "$type": "string" },
+      "margin": { "inlineStart": { "$value": "0.25em" } },
+      "opacity": { "$value": "{opacity.subtle}" },
+      "transition": {
+        "duration": { "$value": "{duration.fast}" },
+        "easing": { "$value": "{easing.default}" }
+      }
+    }
+  }
+}
