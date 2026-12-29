@@ -1,0 +1,8 @@
+{
+  "link": {
+    "icon": {
+      "margin": { "inlineStart": { "$value": "0.25em" } },
+      "size": { "$value": "0.9em" }
+    }
+  }
+}

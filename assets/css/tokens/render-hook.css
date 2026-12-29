@@ -1,4 +1,5 @@
 /* render-hook.css — barrel, do not edit */
 
 /* components */
-@import './components/anchor-heading.css';
+@import "./components/anchor-heading.css";
+@import "./components/link-icon.css";

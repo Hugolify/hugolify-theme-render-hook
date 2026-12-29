@@ -23,6 +23,24 @@ headings:
   anchor: true
 ```
 
+## External links (render-link)
+
+Opens Markdown external http(s) links in a new tab with a translated title
+(mirrors the `blank_link` shortcode), with optional Lucide icons appended to
+`mailto:` and `tel:` links. Internal links keep Hugo's default resolution.
+
+Enable it in `config/_default/params.yaml`:
+
+```yaml
+links:
+  external:
+    enable: true
+    # domains: ['www.example.com']  # extra hostnames treated as internal
+  mailto:
+    icon: mail-plus                 # false to disable
+  tel:
+    icon: phone                     # false to disable
+
 ## Documentation
 
 https://www.hugolify.io/docs/
