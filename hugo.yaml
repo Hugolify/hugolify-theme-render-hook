@@ -10,3 +10,21 @@ params:
     # Render hook: wrap Markdown heading text in an anchor link.
     # Also add the module in config/_default/module.yaml to load the hook.
     anchor: false
+  links:
+    external:
+      # Markdown external http(s) links open in a new tab with a translated
+      # title, mirroring the blank_link shortcode — see
+      # layouts/_markup/render-link.html. Default: false (native output).
+      # External-link icon: native — the design system adds one to every
+      # a[target="_blank"] in CSS, like the blank_link shortcode.
+      enable: false
+      # Extra hostnames treated as internal (site hosts always excluded).
+      # domains: ['www.example.com']
+    mailto:
+      # Lucide icon appended after mailto: link texts — false to disable,
+      # any Lucide slug works (e.g. "mail-plus").
+      icon: false
+    tel:
+      # Lucide icon appended after tel: link texts — false to disable,
+      # any Lucide slug works (e.g. "phone").
+      icon: false

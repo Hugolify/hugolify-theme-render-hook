@@ -5,7 +5,7 @@
   :root {
     --anchor-heading-icon-margin-inline-end: 0.4em;
     --anchor-heading-icon-size: 1em;
-    --anchor-heading-marker: "#";
+    --anchor-heading-marker: '#';
     --anchor-heading-marker-margin-inline-start: 0.25em;
     --anchor-heading-marker-opacity: var(--opacity-subtle);
     --anchor-heading-marker-transition-duration: var(--duration-fast);

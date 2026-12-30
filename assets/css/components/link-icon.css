@@ -1,0 +1,19 @@
+/* components/link-icon.css */
+/*
+ * .link-icon — icon wrapper appended after mailto:/tel: link texts by the
+ * render-link hook (layouts/_markup/render-link.html). External links get
+ * no icon from the hook: the design system already appends one in CSS —
+ * a[target="_blank"]::after — so no double icon can appear.
+ * Tokens: link-icon.json.
+ */
+@layer components {
+  .link-icon {
+    display: inline-block;
+    margin-inline-start: var(--link-icon-margin-inline-start);
+
+    .icon {
+      /* Slightly smaller than the link text, like anchor-heading-icon. */
+      --icon-size: var(--link-icon-size);
+    }
+  }
+}
