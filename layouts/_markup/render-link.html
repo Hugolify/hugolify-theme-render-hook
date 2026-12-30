@@ -122,5 +122,5 @@
 {{- if and $isExternal (not $title) -}}
   {{- $title = i18n "link.blank_aria" (dict "Title" .PlainText) | default .PlainText -}}
 {{- end -}}
-<a href="{{ $href }}"{{ with $title }} title="{{ . }}"{{ end }}{{ if $isExternal }} target="_blank" rel="noreferrer noopener"{{ end }}>{{ with .Text }}{{ . }}{{ end }}{{ with $icon }} <span class="link-icon">{{ partial "icon" . }}</span>{{ end }}</a>
+<a href="{{ $href }}"{{ with $title }} title="{{ . }}"{{ end }}{{ if $isExternal }} target="_blank" rel="noreferrer noopener"{{ end }}>{{ with .Text }}{{ . }}{{ end }}{{ with $icon }}<span class="link-icon">{{ partial "icon" . }}</span>{{ end }}</a>
 {{- /**/ -}}

@@ -37,9 +37,10 @@ links:
     enable: true
     # domains: ['www.example.com']  # extra hostnames treated as internal
   mailto:
-    icon: mail-plus                 # false to disable
+    icon: mail-plus # false to disable
   tel:
-    icon: phone                     # false to disable
+    icon: phone # false to disable
+```
 
 ## Documentation
 

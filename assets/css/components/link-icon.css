@@ -8,6 +8,7 @@
  */
 @layer components {
   .link-icon {
+    display: inline-block;
     margin-inline-start: var(--link-icon-margin-inline-start);
 
     .icon {
